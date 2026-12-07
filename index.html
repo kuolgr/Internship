@@ -1,11 +1,713 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Stargazers log</title>
-  </head>
-  <body>
-    <h1>Stargazers log</h1>
-    <p>A log of the repositories I've starred.</p>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile · personal page</title>
+    <!-- Font Awesome for icons (free version) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ---------- GLOBAL RESET & FONTS ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(145deg, #f7f9fc 0%, #e9eef4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            color: #1e293b;
+        }
+
+        /* main card */
+        .profile-card {
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 4px 8px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        /* header / cover area */
+        .profile-cover {
+            height: 180px;
+            background: linear-gradient(120deg, #1e3c72 0%, #2a5298 100%);
+            position: relative;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
+            padding: 1.2rem 1.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        .profile-cover i {
+            margin-right: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* main content area: two columns */
+        .profile-content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 2rem 2.5rem 2.5rem;
+            gap: 2rem;
+        }
+
+        /* left column: avatar + contact */
+        .profile-left {
+            flex: 1 1 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-right: 1px solid #e2e8f0;
+            padding-right: 2rem;
+        }
+
+        .avatar-wrapper {
+            margin-top: -5.5rem;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 5px solid #ffffff;
+            box-shadow: 0 12px 22px -8px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .avatar-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* fallback avatar (icon) */
+        .avatar-fallback {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 3.8rem;
+            font-weight: 300;
+        }
+
+        .profile-left h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        .profile-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #3b82f6;
+            background: #eff6ff;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin: 0.6rem 0 1rem;
+            letter-spacing: 0.3px;
+        }
+
+        .profile-bio {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #475569;
+            max-width: 280px;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info {
+            width: 100%;
+            text-align: left;
+            background: #f8fafc;
+            padding: 1.2rem 1.5rem;
+            border-radius: 1.8rem;
+            margin-top: 0.5rem;
+            border: 1px solid #eef2f6;
+        }
+
+        .contact-info h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-info h3 i {
+            color: #3b82f6;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+            color: #1e293b;
+            border-bottom: 1px solid #e9eef3;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-item i {
+            width: 1.4rem;
+            color: #3b82f6;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .contact-item span {
+            word-break: break-word;
+            color: #334155;
+        }
+
+        /* right column: details, skills, edit */
+        .profile-right {
+            flex: 2 1 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        /* edit panel — "insert your profile" area */
+        .edit-profile-section {
+            background: #f1f5f9;
+            border-radius: 1.5rem;
+            padding: 1.6rem 1.8rem;
+            border: 1px dashed #cbd5e1;
+            transition: background 0.2s;
+        }
+
+        .edit-profile-section h2 {
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #0f172a;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+        }
+
+        .edit-profile-section h2 i {
+            color: #3b82f6;
+            font-size: 1.3rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-group label i {
+            color: #3b82f6;
+            font-size: 0.85rem;
+            width: 1.2rem;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            padding: 0.85rem 1rem;
+            border-radius: 1rem;
+            border: 1px solid #d1d9e6;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: #ffffff;
+            transition: border 0.15s, box-shadow 0.15s;
+            outline: none;
+            resize: vertical;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .input-group textarea {
+            min-height: 80px;
+        }
+
+        .btn-primary {
+            background: #1e3c72;
+            color: #ffffff;
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 6px 14px rgba(30, 60, 114, 0.3);
+            letter-spacing: 0.3px;
+            margin-top: 0.2rem;
+        }
+
+        .btn-primary:hover {
+            background: #2a5298;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1.5px solid #cbd5e1;
+            color: #475569;
+            padding: 0.7rem 1.6rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        /* extra details area (skills, interests etc) */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .detail-card {
+            background: #ffffff;
+            border: 1px solid #e9eef3;
+            border-radius: 1.5rem;
+            padding: 1.4rem 1.5rem;
+            transition: box-shadow 0.15s;
+        }
+
+        .detail-card:hover {
+            box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-card h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #64748b;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-card h3 i {
+            color: #3b82f6;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1e3c72;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.35rem 0.9rem;
+            border-radius: 30px;
+            margin: 0.2rem 0.2rem 0 0;
+            border: 1px solid #dbeafe;
+        }
+
+        .detail-card p {
+            font-size: 0.95rem;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        /* social links */
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: #64748b;
+            font-size: 1.2rem;
+            transition: color 0.15s, transform 0.1s;
+            background: #f1f5f9;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: #1e3c72;
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        /* responsive */
+        @media (max-width: 800px) {
+            .profile-content {
+                flex-direction: column;
+                padding: 1.5rem;
+            }
+
+            .profile-left {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+                padding-right: 0;
+                padding-bottom: 1.8rem;
+            }
+
+            .avatar-wrapper {
+                margin-top: -4.5rem;
+                width: 130px;
+                height: 130px;
+            }
+
+            .profile-right {
+                gap: 1.5rem;
+            }
+
+            .edit-profile-section {
+                padding: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-cover {
+                height: 130px;
+                padding: 1rem;
+            }
+
+            .profile-left h1 {
+                font-size: 1.8rem;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* small helper */
+        .text-muted {
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+
+        .inline-flex {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-card">
+        <!-- cover area with small note -->
+        <div class="profile-cover">
+            <span><i class="fas fa-pen"></i> editable profile · insert your details below</span>
+        </div>
+
+        <!-- main content -->
+        <div class="profile-content">
+            <!-- LEFT column: avatar + contact -->
+            <div class="profile-left">
+                <div class="avatar-wrapper" id="avatarContainer">
+                    <!-- Default avatar: user icon (will be replaced by script if image URL used) -->
+                    <div class="avatar-fallback" id="avatarFallback" style="display: none;">
+                        <i class="fas fa-user-circle" style="font-size: 4.5rem;"></i>
+                    </div>
+                    <img id="avatarImage" src="profile-pic.jpg" alt="profile avatar" style="display: block;" onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';">
+                </div>
+
+                <!-- Name & title (editable via js) -->
+                <h1 id="displayName">Alex Morgan</h1>
+                <div class="profile-title" id="displayTitle">Full Stack Developer</div>
+                <p class="profile-bio" id="displayBio">
+                    Crafting digital experiences with clean code and thoughtful design. Passionate about open source and UI/UX.
+                </p>
+
+                <!-- contact info static/dynamic -->
+                <div class="contact-info">
+                    <h3><i class="fas fa-address-card"></i> contact</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span id="displayEmail">alex.morgan@example.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span id="displayPhone">+1 (555) 123-4567</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="displayLocation">San Francisco, CA</span>
+                    </div>
+                </div>
+
+                <!-- social links (optional) -->
+                <div class="social-links" style="margin-top: 1.2rem; justify-content: center;">
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Dribbble"><i class="fab fa-dribbble"></i></a>
+                </div>
+            </div>
+
+            <!-- RIGHT column: edit section & details -->
+            <div class="profile-right">
+                <!-- EDIT / INSERT PROFILE SECTION (the core feature) -->
+                <div class="edit-profile-section">
+                    <h2><i class="fas fa-pencil-alt"></i> insert your profile</h2>
+                    <p class="text-muted" style="margin-bottom: 1.2rem; font-size: 0.85rem;">
+                        Fill the fields and click "update profile" — changes appear instantly.
+                    </p>
+
+                    <!-- profile fields -->
+                    <div class="input-group">
+                        <label><i class="fas fa-user"></i> full name</label>
+                        <input type="text" id="inputName" placeholder="e.g. Jamie Rivera" value="Alex Morgan">
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-briefcase"></i> job title</label>
+                        <input type="text" id="inputTitle" placeholder="e.g. Product Designer" value="Full Stack Developer">
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-envelope"></i> email</label>
+                        <input type="email" id="inputEmail" placeholder="hello@domain.com" value="alex.morgan@example.com">
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-phone"></i> phone</label>
+                        <input type="text" id="inputPhone" placeholder="+1 234 567 890" value="+1 (555) 123-4567">
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-map-pin"></i> location</label>
+                        <input type="text" id="inputLocation" placeholder="City, Country" value="San Francisco, CA">
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-image"></i> avatar image URL (optional)</label>
+                        <input type="url" id="inputAvatarUrl" placeholder="https://example.com/photo.jpg" value="profile-pic.jpg">
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-quote-left"></i> short bio</label>
+                        <textarea id="inputBio" placeholder="Tell something about yourself...">Crafting digital experiences with clean code and thoughtful design. Passionate about open source and UI/UX.</textarea>
+                    </div>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+                        <button class="btn-primary" id="updateBtn"><i class="fas fa-save"></i> Update profile</button>
+                        <button class="btn-secondary" id="resetBtn"><i class="fas fa-undo-alt"></i> Reset to demo</button>
+                    </div>
+                </div>
+
+                <!-- extra details: skills & interests (static demo) -->
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <h3><i class="fas fa-code"></i> skills</h3>
+                        <div>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">UI/UX</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">CSS</span>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <h3><i class="fas fa-heart"></i> interests</h3>
+                        <p>Open source · photography · hiking · design systems · AI experiments</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // DOM elements
+            const displayName = document.getElementById('displayName');
+            const displayTitle = document.getElementById('displayTitle');
+            const displayBio = document.getElementById('displayBio');
+            const displayEmail = document.getElementById('displayEmail');
+            const displayPhone = document.getElementById('displayPhone');
+            const displayLocation = document.getElementById('displayLocation');
+
+            const inputName = document.getElementById('inputName');
+            const inputTitle = document.getElementById('inputTitle');
+            const inputEmail = document.getElementById('inputEmail');
+            const inputPhone = document.getElementById('inputPhone');
+            const inputLocation = document.getElementById('inputLocation');
+            const inputAvatarUrl = document.getElementById('inputAvatarUrl');
+            const inputBio = document.getElementById('inputBio');
+
+            const avatarImage = document.getElementById('avatarImage');
+            const avatarFallback = document.getElementById('avatarFallback');
+            const avatarContainer = document.getElementById('avatarContainer');
+
+            const updateBtn = document.getElementById('updateBtn');
+            const resetBtn = document.getElementById('resetBtn');
+
+            // Default / demo data (used for reset)
+            const defaultData = {
+                name: 'Alex Morgan',
+                title: 'Full Stack Developer',
+                email: 'alex.morgan@example.com',
+                phone: '+1 (555) 123-4567',
+                location: 'San Francisco, CA',
+                avatarUrl: 'profile-pic.jpg',
+                bio: 'Crafting digital experiences with clean code and thoughtful design. Passionate about open source and UI/UX.'
+            };
+
+            // Helper: update avatar based on URL
+            function updateAvatar(url) {
+                if (url && url.trim() !== '') {
+                    avatarImage.src = url;
+                    avatarImage.style.display = 'block';
+                    avatarFallback.style.display = 'none';
+                    // if image fails to load, revert to fallback
+                    avatarImage.onerror = function() {
+                        avatarImage.style.display = 'none';
+                        avatarFallback.style.display = 'flex';
+                    };
+                } else {
+                    // no valid URL: show fallback
+                    avatarImage.style.display = 'none';
+                    avatarFallback.style.display = 'flex';
+                    avatarImage.src = ''; // clear
+                }
+            }
+
+            // Update all displayed profile fields from the input fields
+            function updateProfileFromInputs() {
+                const newName = inputName.value.trim() || 'Anonymous';
+                const newTitle = inputTitle.value.trim() || 'Member';
+                const newEmail = inputEmail.value.trim() || 'not provided';
+                const newPhone = inputPhone.value.trim() || 'not provided';
+                const newLocation = inputLocation.value.trim() || 'not provided';
+                const newBio = inputBio.value.trim() || 'No bio yet.';
+                const newAvatarUrl = inputAvatarUrl.value.trim();
+
+                displayName.textContent = newName;
+                displayTitle.textContent = newTitle;
+                displayEmail.textContent = newEmail;
+                displayPhone.textContent = newPhone;
+                displayLocation.textContent = newLocation;
+                displayBio.textContent = newBio;
+
+                updateAvatar(newAvatarUrl);
+            }
+
+            // Reset everything to default demo values
+            function resetToDefault() {
+                // set inputs
+                inputName.value = defaultData.name;
+                inputTitle.value = defaultData.title;
+                inputEmail.value = defaultData.email;
+                inputPhone.value = defaultData.phone;
+                inputLocation.value = defaultData.location;
+                inputAvatarUrl.value = defaultData.avatarUrl;
+                inputBio.value = defaultData.bio;
+
+                // update display
+                displayName.textContent = defaultData.name;
+                displayTitle.textContent = defaultData.title;
+                displayEmail.textContent = defaultData.email;
+                displayPhone.textContent = defaultData.phone;
+                displayLocation.textContent = defaultData.location;
+                displayBio.textContent = defaultData.bio;
+
+                updateAvatar(defaultData.avatarUrl);
+            }
+
+            // Initial load: set up listeners
+            function initialize() {
+                // Add event listeners
+                updateBtn.addEventListener('click', updateProfileFromInputs);
+
+                resetBtn.addEventListener('click', function() {
+                    resetToDefault();
+                });
+
+                // Optional: allow pressing Enter in inputs to trigger update (except textarea)
+                const inputs = [inputName, inputTitle, inputEmail, inputPhone, inputLocation, inputAvatarUrl];
+                inputs.forEach(inp => {
+                    inp.addEventListener('keypress', function(e) {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            updateProfileFromInputs();
+                        }
+                    });
+                });
+            }
+
+            // run initialization
+            initialize();
+        })();
+    </script>
+</body>
 </html>
